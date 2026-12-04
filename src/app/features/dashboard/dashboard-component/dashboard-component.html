@@ -1,0 +1,282 @@
+<div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+  <div class="overflow-x-auto">
+    <table hlmTable class="w-full text-sm">
+      <thead hlmTHead class="border-b bg-muted/40">
+        @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+          <tr hlmTr>
+            @for (header of headerGroup.headers; track header.id) {
+              <th hlmTh class="px-5 py-3.5 text-left font-medium text-muted-foreground">
+                @if (!header.isPlaceholder) {
+                  @if (header.column.getCanSort()) {
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="sm"
+                      type="button"
+                      class="-ml-3 h-8 gap-1.5 font-medium"
+                      (click)="header.column.toggleSorting()"
+                    >
+                      <ng-container *flexRender="header.column.columnDef.header; props: header.getContext(); let heading">
+                        {{ heading }}
+                      </ng-container>
+                      <ng-icon name="lucideArrowUpDown" class="size-3.5" />
+                    </button>
+                  } @else {
+                    <ng-container *flexRender="header.column.columnDef.header; props: header.getContext(); let heading">
+                      {{ heading }}
+                    </ng-container>
+                  }
+                }
+              </th>
+            }
+          </tr>
+        }
+      </thead>
+
+      <tbody hlmTBody class="divide-y">
+        @for (row of table.getRowModel().rows; track row.id) {
+          @let user = row.original;
+          <tr hlmTr class="hover:bg-muted/30 transition-colors">
+            @for (cell of row.getVisibleCells(); track cell.id) {
+              <td hlmTd class="px-5 py-3.5 align-middle">
+                @switch (cell.column.id) {
+                  @case ('name') {
+                    <div class="flex items-center gap-3.5">
+                      <span
+                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold"
+                      >
+                        {{ initials(user.name) }}
+                      </span>
+                      <span class="font-medium">{{ user.name }}</span>
+                    </div>
+                  }
+                  @case ('email') {
+                    <span>{{ user.email }}</span>
+                  }
+                  @case ('phone') {
+                    <span class="text-muted-foreground">{{ user.phone ?? '—' }}</span>
+                  }
+                  @case ('createdAt') {
+                    <span class="text-muted-foreground">
+                      {{ user.createdAt | date: 'dd/MM/yyyy' }}
+                    </span>
+                  }
+                  @case ('role') {
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium"
+                    >
+                      <ng-icon
+                        [name]="user.role === 'ADMINISTRATEUR' ? 'lucideShield' : 'lucideCar'"
+                        [class]="user.role === 'ADMINISTRATEUR' ? 'size-3.5 text-violet-600' : 'size-3.5 text-sky-600'"
+                      />
+                      <span>{{ roleLabel(user.role) }}</span>
+                    </span>
+                  }
+                  @case ('status') {
+                    <span
+                      class="inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium"
+                    >
+                      <ng-icon [name]="statusIcon(user.status)" [class]="'size-3.5 ' + statusIconClass(user.status)" />
+                      <span>{{ statusLabel(user.status) }}</span>
+                    </span>
+                  }
+                  @case ('actions') {
+                    <div class="flex justify-end">
+                      <button
+                        hlmBtn
+                        variant="ghost"
+                        size="sm"
+                        type="button"
+                        class="size-8 p-0"
+                        [disabled]="saving()"
+                        aria-label="Actions utilisateur"
+                        (click)="openMenu($event, user)"
+                      >
+                        <ng-icon name="lucideEllipsisVertical" class="size-4" />
+                      </button>
+                    </div>
+                  }
+                  @default {
+                    <ng-container *flexRender="cell.column.columnDef.cell; props: cell.getContext(); let content">
+                      {{ content }}
+                    </ng-container>
+                  }
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr hlmTr>
+            <td hlmTd [attr.colspan]="table.getVisibleLeafColumns().length" class="px-5 py-8 text-center text-muted-foreground">
+              Aucun utilisateur trouvé.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex flex-wrap items-center justify-between gap-4 border-t px-5 py-3.5 text-sm">
+    <div class="text-muted-foreground">
+      Page {{ table.getState().pagination.pageIndex + 1 }} sur {{ table.getPageCount() || 1 }}
+      ({{ table.getFilteredRowModel().rows.length }} résultat(s))
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <div class="flex items-center gap-2.5">
+        <span class="text-muted-foreground">Lignes :</span>
+        <select
+          class="border-input bg-background h-8 rounded-md border px-2.5 text-sm"
+          [value]="table.getState().pagination.pageSize"
+          (change)="setPageSize($any($event.target).value)"
+        >
+          @for (size of pageSizes; track size) {
+            <option [value]="size" [selected]="size === table.getState().pagination.pageSize">{{ size }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button
+          hlmBtn
+          variant="outline"
+          size="sm"
+          type="button"
+          class="size-8 p-0"
+          [disabled]="!table.getCanPreviousPage()"
+          (click)="table.setPageIndex(0)"
+        >
+          <ng-icon name="lucideChevronsLeft" class="size-4" />
+        </button>
+        <button
+          hlmBtn
+          variant="outline"
+          size="sm"
+          type="button"
+          class="size-8 p-0"
+          [disabled]="!table.getCanPreviousPage()"
+          (click)="table.previousPage()"
+        >
+          <ng-icon name="lucideChevronLeft" class="size-4" />
+        </button>
+        <button
+          hlmBtn
+          variant="outline"
+          size="sm"
+          type="button"
+          class="size-8 p-0"
+          [disabled]="!table.getCanNextPage()"
+          (click)="table.nextPage()"
+        >
+          <ng-icon name="lucideChevronRight" class="size-4" />
+        </button>
+        <button
+          hlmBtn
+          variant="outline"
+          size="sm"
+          type="button"
+          class="size-8 p-0"
+          [disabled]="!table.getCanNextPage()"
+          (click)="table.setPageIndex(table.getPageCount() - 1)"
+        >
+          <ng-icon name="lucideChevronsRight" class="size-4" />
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (menu(); as m) {
+  <button
+    type="button"
+    class="fixed inset-0 z-40 cursor-default"
+    aria-label="Fermer le menu"
+    (click)="closeMenu()"
+  ></button>
+  <div
+    class="bg-popover text-popover-foreground fixed z-50 w-52 space-y-0.5 rounded-lg border p-1.5 text-sm shadow-lg"
+    [style.top.px]="m.top"
+    [style.bottom.px]="m.bottom"
+    [style.right.px]="m.right"
+  >
+    @if (canEdit(m.user)) {
+      <button
+        type="button"
+        class="hover:bg-muted flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors"
+        (click)="onEdit(m.user)"
+      >
+        <ng-icon name="lucidePencil" class="size-4 text-blue-600" />
+        <span>Modifier le profil</span>
+      </button>
+    }
+
+    @if (canSuspend(m.user)) {
+      <button
+        type="button"
+        [hlmAlertDialogTriggerFor]="confirmDialog"
+        class="hover:bg-muted flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors"
+        (click)="prepareAction('suspend', m.user)"
+      >
+        <ng-icon name="lucideUserMinus" class="size-4 text-amber-500" />
+        <span>Suspendre</span>
+      </button>
+    }
+
+    @if (canReactivate(m.user)) {
+      <button
+        type="button"
+        class="hover:bg-muted flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors"
+        (click)="onReactivate(m.user)"
+      >
+        <ng-icon name="lucideUserCheck" class="size-4 text-green-600" />
+        <span>Réactiver</span>
+      </button>
+    }
+
+    @if (canDelete(m.user)) {
+      <div class="bg-border my-1 h-px"></div>
+      <button
+        type="button"
+        [hlmAlertDialogTriggerFor]="confirmDialog"
+        class="hover:bg-muted flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors"
+        (click)="prepareAction('delete', m.user)"
+      >
+        <ng-icon name="lucideTrash2" class="size-4 text-red-600" />
+        <span class="text-red-600">Supprimer</span>
+      </button>
+    }
+
+    @if (!canEdit(m.user) && !canReactivate(m.user)) {
+      <div class="text-muted-foreground px-2.5 py-2 text-sm">Aucune action disponible</div>
+    }
+  </div>
+}
+
+
+<hlm-alert-dialog #confirmDialog="hlmAlertDialog">
+  <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx" size="sm">
+    @if (pending(); as action) {
+      <hlm-alert-dialog-header>
+        <h2 hlmAlertDialogTitle>
+          {{ action.type === 'delete' ? 'Supprimer' : 'Suspendre' }} cet utilisateur ?
+        </h2>
+        <p hlmAlertDialogDescription>
+          Le compte de <strong>{{ action.user.name }}</strong> sera
+          {{ action.type === 'delete' ? 'anonymisé et marqué comme supprimé' : 'suspendu' }}.
+          Confirmez-vous cette action ?
+        </p>
+      </hlm-alert-dialog-header>
+      <hlm-alert-dialog-footer>
+        <button hlmAlertDialogCancel (click)="cancelConfirm(ctx)">Annuler</button>
+        <button
+          hlmAlertDialogAction
+          [variant]="action.type === 'delete' ? 'destructive' : 'default'"
+          (click)="confirm(ctx)"
+        >
+          {{ action.type === 'delete' ? 'Supprimer' : 'Suspendre' }}
+        </button>
+      </hlm-alert-dialog-footer>
+    }
+  </hlm-alert-dialog-content>
+</hlm-alert-dialog>

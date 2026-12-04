@@ -1,0 +1,147 @@
+<div class="flex flex-col gap-6 p-4 sm:p-6">
+  <hlm-toaster />
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-bold tracking-tight">Gestion des utilisateurs</h1>
+      <p class="text-sm text-muted-foreground">
+        Suivi des comptes conducteurs et administrateurs.
+      </p>
+    </div>
+
+    <button hlmBtn type="button" class="gap-2 px-4" (click)="openCreate()">
+      <ng-icon name="lucideUserPlus" class="size-4" />
+      <span>Ajouter un utilisateur</span>
+    </button>
+  </div>
+
+  <app-dashboard-stats [users]="users()" />
+
+  <app-dashboard-toolbar
+    [statusOptions]="statusOptions"
+    [roleOptions]="roleOptions"
+    [selectedStatuses]="filterValue('status')"
+    [selectedRoles]="filterValue('role')"
+    [hideableColumns]="hideableColumns()"
+    [loading]="saving()"
+    (searchChange)="onSearch($event)"
+    (statusChange)="setFilter('status', $event)"
+    (roleChange)="setFilter('role', $event)"
+    (refresh)="refresh()"
+  />
+
+  <app-dashboard-component
+    [users]="users()"
+    [saving]="saving()"
+    (editUser)="openEdit($event)"
+    (suspendUser)="suspend($event)"
+    (reactivateUser)="reactivate($event)"
+    (deleteUser)="deleteUser($event)"
+  />
+
+  <!-- Dialogue : Ajouter un utilisateur -->
+  @if (creating()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      (click)="closeCreate()"
+    >
+      <div
+        class="bg-background text-foreground w-full max-w-md space-y-5 rounded-lg border p-6 shadow-lg"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 class="text-lg font-semibold">Ajouter un utilisateur</h2>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="mb-1.5 block text-sm font-medium">Nom complet</label>
+            <input #createName hlmInput type="text" class="w-full" placeholder="Ex. Paul Essomba" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-medium">Adresse e-mail</label>
+            <input #createEmail hlmInput type="email" class="w-full" placeholder="paul@mail.cm" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-medium">Téléphone (optionnel)</label>
+            <input #createPhone hlmInput type="text" class="w-full" placeholder="+237 677 00 00 00" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-medium">Rôle</label>
+            <select
+              #createRole
+              class="border-input bg-background flex h-9 w-full rounded-md border px-3 py-1 text-sm"
+            >
+              <option value="CONDUCTEUR">Conducteur</option>
+              <option value="ADMINISTRATEUR">Administrateur</option>
+            </select>
+          </div>
+        </div>
+
+        @if (createError()) {
+          <p class="text-sm text-red-600">{{ createError() }}</p>
+        }
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button hlmBtn variant="outline" type="button" [disabled]="saving()" (click)="closeCreate()">
+            Annuler
+          </button>
+          <button
+            hlmBtn
+            type="button"
+            [disabled]="saving()"
+            (click)="saveCreate(createName.value, createEmail.value, createPhone.value, createRole.value)"
+          >
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Dialogue : Modifier le profil -->
+  @if (editing(); as editUser) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      (click)="closeEdit()"
+    >
+      <div
+        class="bg-background text-foreground w-full max-w-md space-y-5 rounded-lg border p-6 shadow-lg"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 class="text-lg font-semibold">Modifier le profil</h2>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="mb-1.5 block text-sm font-medium">Nom complet</label>
+            <input #editName hlmInput type="text" class="w-full" [value]="editUser.name" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-medium">Téléphone</label>
+            <input #editPhone hlmInput type="text" class="w-full" [value]="editUser.phone ?? ''" />
+          </div>
+        </div>
+
+        @if (editError()) {
+          <p class="text-sm text-red-600">{{ editError() }}</p>
+        }
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button hlmBtn variant="outline" type="button" [disabled]="saving()" (click)="closeEdit()">
+            Annuler
+          </button>
+          <button
+            hlmBtn
+            type="button"
+            [disabled]="saving()"
+            (click)="saveEdit(editName.value, editPhone.value)"
+          >
+            Mettre à jour
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
