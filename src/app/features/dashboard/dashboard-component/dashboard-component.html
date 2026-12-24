@@ -1,4 +1,6 @@
-<div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+<div class="rounded-lg border bg-card text-card-foreground shadow-sm"
+     [class.opacity-60]="loading()"
+     [class.pointer-events-none]="loading()">
   <div class="overflow-x-auto">
     <table hlmTable class="w-full text-sm">
       <thead hlmTHead class="border-b bg-muted/40">
@@ -116,11 +118,11 @@
     </table>
   </div>
 
-  <!-- Pagination -->
+  <!-- Pagination (mode serveur) -->
   <div class="flex flex-wrap items-center justify-between gap-4 border-t px-5 py-3.5 text-sm">
     <div class="text-muted-foreground">
-      Page {{ table.getState().pagination.pageIndex + 1 }} sur {{ table.getPageCount() || 1 }}
-      ({{ table.getFilteredRowModel().rows.length }} résultat(s))
+      Page {{ table.getState().pagination.pageIndex + 1 }} sur {{ page()?.totalPages || 1 }}
+      ({{ page()?.totalElements ?? 0 }} résultat(s))
     </div>
 
     <div class="flex flex-wrap items-center gap-5">
@@ -178,7 +180,7 @@
           type="button"
           class="size-8 p-0"
           [disabled]="!table.getCanNextPage()"
-          (click)="table.setPageIndex(table.getPageCount() - 1)"
+          (click)="table.setPageIndex((page()?.totalPages ?? 1) - 1)"
         >
           <ng-icon name="lucideChevronsRight" class="size-4" />
         </button>
@@ -252,7 +254,6 @@
     }
   </div>
 }
-
 
 <hlm-alert-dialog #confirmDialog="hlmAlertDialog">
   <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx" size="sm">
