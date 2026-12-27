@@ -1,0 +1,10 @@
+[
+  { "roadType": "AUTOROUTE", "limitKmh": 110, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "ROUTE_NATIONALE", "limitKmh": 90, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "PRIMAIRE", "limitKmh": 90, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "SECONDAIRE", "limitKmh": 70, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "TERTIAIRE", "limitKmh": 60, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "NON_CLASSEE", "limitKmh": 50, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "RESIDENTIELLE", "limitKmh": 50, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" },
+  { "roadType": "ZONE_DE_RENCONTRE", "limitKmh": 20, "updatedBy": "Système", "updatedAt": "2026-12-20T08:00:00Z" }
+]
