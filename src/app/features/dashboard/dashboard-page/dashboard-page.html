@@ -15,30 +15,36 @@
     </button>
   </div>
 
-  <app-dashboard-stats [users]="users()" />
+  <!-- Stats : option B (total global + compteurs page) -->
+  <app-dashboard-stats
+    [totalElements]="page().totalElements"
+    [pageUsers]="page().content"
+  />
 
+  <!-- Toolbar : filtre Rôle retiré, loading = loading() -->
   <app-dashboard-toolbar
     [statusOptions]="statusOptions"
-    [roleOptions]="roleOptions"
-    [selectedStatuses]="filterValue('status')"
-    [selectedRoles]="filterValue('role')"
+    [selectedStatuses]="statusFilter()"
     [hideableColumns]="hideableColumns()"
-    [loading]="saving()"
+    [loading]="loading()"
     (searchChange)="onSearch($event)"
-    (statusChange)="setFilter('status', $event)"
-    (roleChange)="setFilter('role', $event)"
+    (statusChange)="onStatusFilter($event)"
     (refresh)="refresh()"
   />
 
+  <!-- Table : mode serveur -->
   <app-dashboard-component
-    [users]="users()"
+    [page]="page()"
+    [loading]="loading()"
     [saving]="saving()"
+    (paginationChange)="onPaginationChange($event)"
     (editUser)="openEdit($event)"
     (suspendUser)="suspend($event)"
     (reactivateUser)="reactivate($event)"
     (deleteUser)="deleteUser($event)"
   />
 
+  <!-- Dialogue : Ajouter un utilisateur (inchangé) -->
   <!-- Dialogue : Ajouter un utilisateur -->
   @if (creating()) {
     <div
@@ -66,16 +72,9 @@
             <label class="mb-1.5 block text-sm font-medium">Téléphone (optionnel)</label>
             <input #createPhone hlmInput type="text" class="w-full" placeholder="+237 677 00 00 00" />
           </div>
-
           <div>
-            <label class="mb-1.5 block text-sm font-medium">Rôle</label>
-            <select
-              #createRole
-              class="border-input bg-background flex h-9 w-full rounded-md border px-3 py-1 text-sm"
-            >
-              <option value="CONDUCTEUR">Conducteur</option>
-              <option value="ADMINISTRATEUR">Administrateur</option>
-            </select>
+            <label class="mb-1.5 block text-sm font-medium">Mot de passe</label>
+            <input #createPassword hlmInput type="password" class="w-full" placeholder="8 caractères minimum" />
           </div>
         </div>
 
@@ -91,7 +90,7 @@
             hlmBtn
             type="button"
             [disabled]="saving()"
-            (click)="saveCreate(createName.value, createEmail.value, createPhone.value, createRole.value)"
+            (click)="saveCreate(createName.value, createEmail.value, createPhone.value, createPassword.value)"
           >
             Enregistrer
           </button>
@@ -100,7 +99,7 @@
     </div>
   }
 
-  <!-- Dialogue : Modifier le profil -->
+  <!-- Dialogue : Modifier le profil (inchangé) -->
   @if (editing(); as editUser) {
     <div
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
