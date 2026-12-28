@@ -1,19 +1,19 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './layout/auth/guards/auth.guard';
+import { authGuard, guestGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>
-      import('./layout/auth/pages/login-page/login-page').then((p) => p.LoginPage),
+      import('../app/core/auth/pages/login-page/login-page').then((p) => p.LoginPage),
   },
 
   {
     path: '',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./layout/sidebare-component/sidebare-component').then((c) => c.SidebareComponent),
+      import('./layout/sidebar/sidebar.component').then((c) => c.SidebarComponent),
     children: [
       {
         path: '',
@@ -24,6 +24,13 @@ export const routes: Routes = [
         path: 'dashboard',
         loadComponent: () =>
           import('./features/dashboard/dashboard-page/dashboard-page').then((p) => p.DashboardPage),
+      },
+      {
+        path: 'roads',
+        loadComponent: () =>
+          import('./features/roads/pages/roads-page/roads-page.component').then(
+            (p) => p.RoadsPageComponent,
+          ),
       },
 
     ],
