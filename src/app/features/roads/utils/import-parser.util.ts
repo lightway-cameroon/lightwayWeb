@@ -4,8 +4,8 @@ import {
   ParsedImportRecord,
 } from '../models/road.models';
 
-export const MIN_SPEED_LIMIT_KMH = 10;
-export const MAX_SPEED_LIMIT_KMH = 150;
+export const MIN_SPEED_LIMIT_KMH = 5;
+export const MAX_SPEED_LIMIT_KMH = 130;
 
 export interface ImportParseOutput {
   readonly format: ImportFileFormat;

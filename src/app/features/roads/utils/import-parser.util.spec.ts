@@ -59,7 +59,7 @@ describe('import-parser.util', () => {
         {
           type: 'Feature',
           geometry: null,
-          properties: { osmWayId: 31004004, limitKmh: 5, reason: 'Trop faible' },
+          properties: { osmWayId: 31004004, limitKmh: 3, reason: 'Trop faible' },
         },
       ],
     });

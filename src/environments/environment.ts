@@ -7,6 +7,6 @@ export const environment = {
   // Endpoints navigation (Lot AD : import REST & tuiles Leaflet)
   navigationRestUrl: 'http://localhost:4000/admin/navigation',
   mapTileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  // Données simulées conformes aux contrats (basculer à false dès que le Lot A est livré)
-  useMockRoads: true,
+  // Données réelles branchées via la gateway (basculer à true pour le mode simulé hors ligne)
+  useMockRoads: false,
 };

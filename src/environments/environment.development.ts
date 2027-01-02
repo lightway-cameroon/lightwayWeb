@@ -4,5 +4,5 @@ export const environment = {
   apiUrl: 'http://localhost:8084',
   navigationRestUrl: 'http://localhost:4000/admin/navigation',
   mapTileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  useMockRoads: true,
+  useMockRoads: false,
 };
