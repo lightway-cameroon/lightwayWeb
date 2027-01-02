@@ -25,6 +25,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/dashboard/dashboard-page/dashboard-page').then((p) => p.DashboardPage),
       },
+      {
+        path: 'roads',
+        loadComponent: () =>
+          import('./features/roads/pages/roads-page/roads-page.component').then(
+            (p) => p.RoadsPageComponent,
+          ),
+      },
 
     ],
   },

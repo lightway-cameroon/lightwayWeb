@@ -1,0 +1,450 @@
+[
+  {
+    "id": "seg-yde-001",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108011,
+    "name": "Boulevard du 20 Mai",
+    "roadType": "PRIMAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8615, "longitude": 11.5122 },
+      { "latitude": 3.8628, "longitude": 11.5150 },
+      { "latitude": 3.8641, "longitude": 11.5179 },
+      { "latitude": 3.8655, "longitude": 11.5205 }
+    ],
+    "osmLimitKmh": 50,
+    "override": {
+      "id": "ovr-001",
+      "segmentId": "seg-yde-001",
+      "limitKmh": 40,
+      "active": true,
+      "reason": "Zone piétonne et traversées fréquentes devant les ministères",
+      "createdBy": "admin@lightway.cm",
+      "createdAt": "2026-12-22T09:15:00Z"
+    },
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-002",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108012,
+    "name": "Avenue Kennedy",
+    "roadType": "SECONDAIRE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 3.8664, "longitude": 11.5162 },
+      { "latitude": 3.8680, "longitude": 11.5174 },
+      { "latitude": 3.8698, "longitude": 11.5186 }
+    ],
+    "osmLimitKmh": 50,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-003",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108013,
+    "name": "Avenue Charles de Gaulle",
+    "roadType": "PRIMAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8670, "longitude": 11.5130 },
+      { "latitude": 3.8690, "longitude": 11.5145 },
+      { "latitude": 3.8712, "longitude": 11.5160 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-004",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108014,
+    "name": "Rue Joseph Essono Balla (Bastos)",
+    "roadType": "RESIDENTIELLE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8842, "longitude": 11.5090 },
+      { "latitude": 3.8860, "longitude": 11.5112 },
+      { "latitude": 3.8878, "longitude": 11.5131 }
+    ],
+    "osmLimitKmh": 30,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-005",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108015,
+    "name": "Carrefour Nlongkak — Axe Omnisports",
+    "roadType": "SECONDAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8768, "longitude": 11.5168 },
+      { "latitude": 3.8794, "longitude": 11.5210 },
+      { "latitude": 3.8819, "longitude": 11.5256 },
+      { "latitude": 3.8845, "longitude": 11.5304 }
+    ],
+    "osmLimitKmh": 60,
+    "override": {
+      "id": "ovr-002",
+      "segmentId": "seg-yde-005",
+      "limitKmh": 50,
+      "active": true,
+      "reason": "Réduction temporaire aux abords du stade Omnisports",
+      "createdBy": "admin@lightway.cm",
+      "createdAt": "2026-12-23T14:20:00Z"
+    },
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-006",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108016,
+    "name": "Rue de Narvik",
+    "roadType": "TERTIAIRE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 3.8648, "longitude": 11.5141 },
+      { "latitude": 3.8662, "longitude": 11.5135 },
+      { "latitude": 3.8675, "longitude": 11.5128 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-007",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108017,
+    "name": "Avenue Jean-Paul II",
+    "roadType": "PRIMAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8730, "longitude": 11.5098 },
+      { "latitude": 3.8758, "longitude": 11.5125 },
+      { "latitude": 3.8788, "longitude": 11.5150 }
+    ],
+    "osmLimitKmh": 60,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-008",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108018,
+    "name": null,
+    "roadType": "NON_CLASSEE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8602, "longitude": 11.5198 },
+      { "latitude": 3.8588, "longitude": 11.5224 },
+      { "latitude": 3.8576, "longitude": 11.5249 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "forceUnknown": true,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-009",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108019,
+    "name": "Axe Mvan — Entrée Aéroport Nsimalen",
+    "roadType": "ROUTE_NATIONALE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8412, "longitude": 11.5130 },
+      { "latitude": 3.8465, "longitude": 11.5142 },
+      { "latitude": 3.8520, "longitude": 11.5155 },
+      { "latitude": 3.8572, "longitude": 11.5162 }
+    ],
+    "osmLimitKmh": 80,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-010",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108020,
+    "name": "Autoroute Yaoundé – Nsimalen (section urbaine)",
+    "roadType": "AUTOROUTE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 3.8330, "longitude": 11.5210 },
+      { "latitude": 3.8385, "longitude": 11.5235 },
+      { "latitude": 3.8442, "longitude": 11.5262 },
+      { "latitude": 3.8498, "longitude": 11.5290 }
+    ],
+    "osmLimitKmh": 100,
+    "override": {
+      "id": "ovr-003",
+      "segmentId": "seg-yde-010",
+      "limitKmh": 90,
+      "active": true,
+      "reason": "Travaux de signalisation sur la voie rapide",
+      "createdBy": "admin@lightway.cm",
+      "createdAt": "2026-12-24T11:05:00Z"
+    },
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-011",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108021,
+    "name": "Esplanade Hôtel de Ville",
+    "roadType": "ZONE_DE_RENCONTRE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 3.8682, "longitude": 11.5194 },
+      { "latitude": 3.8689, "longitude": 11.5212 },
+      { "latitude": 3.8678, "longitude": 11.5221 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-012",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108022,
+    "name": "Rue de Tsinga",
+    "roadType": "RESIDENTIELLE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8805, "longitude": 11.5008 },
+      { "latitude": 3.8824, "longitude": 11.5035 },
+      { "latitude": 3.8841, "longitude": 11.5060 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-013",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108023,
+    "name": "Avenue Germaine Ahidjo (Essos)",
+    "roadType": "TERTIAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8701, "longitude": 11.5290 },
+      { "latitude": 3.8719, "longitude": 11.5335 },
+      { "latitude": 3.8736, "longitude": 11.5378 }
+    ],
+    "osmLimitKmh": 50,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-014",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108024,
+    "name": "Rue Mvog-Mbi — Ekounou",
+    "roadType": "SECONDAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8548, "longitude": 11.5192 },
+      { "latitude": 3.8529, "longitude": 11.5245 },
+      { "latitude": 3.8510, "longitude": 11.5298 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-015",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108025,
+    "name": "Bretelle Marché Mokolo",
+    "roadType": "NON_CLASSEE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 3.8722, "longitude": 11.4998 },
+      { "latitude": 3.8740, "longitude": 11.5015 },
+      { "latitude": 3.8756, "longitude": 11.5030 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "forceUnknown": true,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-yde-016",
+    "zoneId": "zone-yaounde-centre",
+    "zoneName": "Yaoundé Centre",
+    "osmWayId": 24108026,
+    "name": "Montée Ane Rouge",
+    "roadType": "TERTIAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 3.8609, "longitude": 11.5078 },
+      { "latitude": 3.8632, "longitude": 11.5094 },
+      { "latitude": 3.8651, "longitude": 11.5106 }
+    ],
+    "osmLimitKmh": 40,
+    "override": null,
+    "fetchedAt": "2026-12-21T06:30:00Z"
+  },
+  {
+    "id": "seg-dla-001",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004001,
+    "name": "Boulevard de la Liberté (Akwa)",
+    "roadType": "PRIMAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 4.0462, "longitude": 9.6948 },
+      { "latitude": 4.0510, "longitude": 9.6989 },
+      { "latitude": 4.0558, "longitude": 9.7031 }
+    ],
+    "osmLimitKmh": 50,
+    "override": {
+      "id": "ovr-004",
+      "segmentId": "seg-dla-001",
+      "limitKmh": 40,
+      "active": true,
+      "reason": "Forte densité commerciale et passages piétons à Akwa",
+      "createdBy": "admin@lightway.cm",
+      "createdAt": "2026-12-23T08:40:00Z"
+    },
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-002",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004002,
+    "name": "Pont du Wouri",
+    "roadType": "ROUTE_NATIONALE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 4.0691, "longitude": 9.6870 },
+      { "latitude": 4.0728, "longitude": 9.6945 },
+      { "latitude": 4.0762, "longitude": 9.7016 }
+    ],
+    "osmLimitKmh": 60,
+    "override": null,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-003",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004003,
+    "name": "Boulevard Ahmadou Ahidjo (Bonanjo)",
+    "roadType": "SECONDAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 4.0410, "longitude": 9.6880 },
+      { "latitude": 4.0445, "longitude": 9.6912 },
+      { "latitude": 4.0472, "longitude": 9.6939 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-004",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004004,
+    "name": "Avenue de la République (Deido)",
+    "roadType": "PRIMAIRE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 4.0585, "longitude": 9.7060 },
+      { "latitude": 4.0622, "longitude": 9.7098 },
+      { "latitude": 4.0660, "longitude": 9.7138 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-005",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004005,
+    "name": "Rue Tokoto (Bonapriso)",
+    "roadType": "RESIDENTIELLE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 4.0278, "longitude": 9.6960 },
+      { "latitude": 4.0312, "longitude": 9.6992 },
+      { "latitude": 4.0345, "longitude": 9.7018 }
+    ],
+    "osmLimitKmh": 30,
+    "override": null,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-006",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004006,
+    "name": "Axe Ndokotti — Carrefour Elf",
+    "roadType": "ROUTE_NATIONALE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 4.0418, "longitude": 9.7340 },
+      { "latitude": 4.0450, "longitude": 9.7405 },
+      { "latitude": 4.0482, "longitude": 9.7471 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-007",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004007,
+    "name": null,
+    "roadType": "NON_CLASSEE",
+    "oneWay": false,
+    "geometry": [
+      { "latitude": 4.0518, "longitude": 9.7192 },
+      { "latitude": 4.0539, "longitude": 9.7224 },
+      { "latitude": 4.0558, "longitude": 9.7252 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "forceUnknown": true,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  },
+  {
+    "id": "seg-dla-008",
+    "zoneId": "zone-douala-centre",
+    "zoneName": "Douala Centre",
+    "osmWayId": 31004008,
+    "name": "Rond-point 4e — Port Autonome",
+    "roadType": "TERTIAIRE",
+    "oneWay": true,
+    "geometry": [
+      { "latitude": 4.0432, "longitude": 9.6832 },
+      { "latitude": 4.0459, "longitude": 9.6860 },
+      { "latitude": 4.0491, "longitude": 9.6884 }
+    ],
+    "osmLimitKmh": null,
+    "override": null,
+    "forceUnknown": true,
+    "fetchedAt": "2026-12-21T07:10:00Z"
+  }
+]
